@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Портфоліо Сніжана — Лабораторна 4</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+
+    <!-- Шрифти -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orelega+One&family=Sofia+Sans+Condensed:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Іконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Основний CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+    <!-- Додаємо атрибут для плавного прокручування -->
+    <a id="top"></a>
+
+    <!-- НАВІГАЦІЯ -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="nav-container">
+
+            <!-- Кнопка меню для малих екранів -->
+            <button class="menu-toggle d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
+                aria-controls="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Основне меню зліва -->
+            <div class="nav-menu-left">
+                <a href="#home" class="nav-link d-none d-md-inline nav-item-animate">Головна</a>
+                <a href="#about" class="nav-link d-none d-md-inline nav-item-animate">Про мене</a>
+                <a href="#works" class="nav-link d-none d-md-inline nav-item-animate">Мої роботи</a>
+                <a href="#contacts" class="nav-link d-none d-md-inline nav-item-animate">Контакти</a>
+
+                <div class="nav-link more d-none d-md-inline nav-item-animate">
+                    More ▾
+                    <div class="dropdown">
+                        <a href="#">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Права частина з пошуком та кнопкою -->
+            <div class="nav-menu-right">
+                <div class="search-container d-none d-md-flex">
+                    <input type="text" placeholder="Пошук..." />
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+
+                <!-- Sign in: на великих екранах у навігації -->
+                <button class="btn sign-in-desktop d-none d-md-inline nav-item-animate" data-bs-toggle="modal"
+                    data-bs-target="#signinModal">Sign in</button>
+
+                <!-- Фіксована кнопка Sign in для малих екранів -->
+                <button class="btn sign-in-fixed d-md-none" data-bs-toggle="modal" data-bs-target="#signinModal"
+                    title="Sign in">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Offcanvas (мобільне меню) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="mobileMenuLabel">Меню</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <a class="d-block mb-2" href="#home">Головна</a>
+            <a class="d-block mb-2" href="#about">Про мене</a>
+            <a class="d-block mb-2" href="#works">Мої роботи</a>
+            <a class="d-block mb-2" href="#contacts">Контакти</a>
+            <hr />
+            <a class="d-block" href="#">Link1</a>
+            <a class="d-block" href="#">Link2</a>
+        </div>
+    </div>
+
+    <!-- Модальне вікно Sign in -->
+    <div class="modal fade" id="signinModal" tabindex="-1" aria-labelledby="signinModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="signinModalLabel">Увійти</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form class="modal-body">
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="inputEmail" placeholder="gmail.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="inputPassword" class="form-label">Пароль</label>
+                        <input type="password" class="form-control" id="inputPassword" placeholder="Пароль" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberCheck">
+                        <label class="form-check-label" for="rememberCheck">Запам'ятати мене</label>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Увійти</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка "вгору" -->
+    <a href="#top" class="scroll-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Головна секція -->
+    <section id="home" class="hero-section">
+        <div class="hero-content fade-up fade-delay-1">
+            <h1 class="hero-title typing-animation">Привіт, я Сніжана</h1>
+            <p class="hero-subtitle fade-up fade-delay-2">Професійний відеомонтажер | 4+ роки досвіду | Спеціалізуюсь на
+                CapCut</p>
+            <a href="https://drive.google.com/drive/u/0/mobile/my-drive"
+                class="cta-button pulse-animation fade-up fade-delay-3" target="_blank">
+                <i class="fas fa-folder-open"></i> Переглянути роботи
+            </a>
+        </div>
+    </section>
+
+    <!-- Про мене -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title-animate">Про мене</h2>
+            <div class="about-content">
+                <div class="about-text fade-up fade-delay-2">
+                    <p>Я професійний відеомонтажер з 4-річним досвідом роботи. Спеціалізуюсь на створенні якісного
+                        відеоконтенту за допомогою CapCut.</p>
+                    <ul>
+                        <li class="skill-item"><i class="fas fa-video"></i> Монтаж відео</li>
+                        <li class="skill-item"><i class="fas fa-magic"></i> Додавання ефектів</li>
+                        <li class="skill-item"><i class="fas fa-palette"></i> Кольорова корекція</li>
+                        <li class="skill-item"><i class="fas fa-music"></i> Робота з аудіо</li>
+                        <li class="skill-item"><i class="fas fa-subtitles"></i> Додавання субтитрів</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <img src="images/avatar.png" alt="Фото Сніжани" class="profile-photo float-animation" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мої роботи -->
+    <section id="works" class="works-section">
+        <div class="container">
+            <h2 class="section-title-animate">Мої роботи</h2>
+            <div class="works-flex d-flex justify-content-center gap-4">
+                <div class="work-item text-center hover-grow">
+                    <i class="fas fa-ad fa-3x icon-bounce"></i>
+                    <h3>Рекламні ролики</h3>
+                </div>
+                <div class="work-item text-center hover-grow">
+                    <i class="fab fa-youtube fa-3x icon-bounce"></i>
+                    <h3>YouTube відео</h3>
+                </div>
+                <div class="work-item text-center hover-grow">
+                    <i class="fas fa-heart fa-3x icon-bounce"></i>
+                    <h3>Весільні відео</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секція відгуків -->
+    <section class="container my-5">
+        <h2 class="text-center section-title-animate">Відгуки користувачів</h2>
+        <div class="testimonials mt-4">
+            <div class="testimonial-card testimonial-animation" data-delay="0">
+                <p>«Дуже задоволені монтажем — швидко та якісно!»</p>
+                <p class="small">— Олена, YouTube-клієнтка</p>
+            </div>
+            <div class="testimonial-card testimonial-animation" data-delay="0.2">
+                <p>«Сніжана чудово підібрала музичний супровід і ефекти.»</p>
+                <p class="small">— Ігор, рекламний ролик</p>
+            </div>
+            <div class="testimonial-card testimonial-animation" data-delay="0.4">
+                <p>«Професійна робота над кольорокорекцією — рекомендую!»</p>
+                <p class="small">— Світлана, весільне відео</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакти -->
+    <section id="contacts" class="contacts-section">
+        <div class="container">
+            <h2 class="section-title-animate">Контакти</h2>
+            <div class="contact-icons">
+                <a href="snizhanabodnaryuk@gmail.com" class="icon-rotate"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://t.me/snizhana_b" class="icon-rotate"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://www.instagram.com/snizhana__b" class="icon-rotate"><i
+                        class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Портфоліо Сніжана. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+
+    <!-- Скрипт для анімацій -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.fade-up').forEach(function (el, i) {
+                el.style.animationDelay = (i * 0.12) + 's';
+            });
+
+            // Анімація для відгуків при скролі
+            const animatedElements = document.querySelectorAll('.testimonial-animation, .section-title-animate, .skill-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.getAttribute('data-delay') || 0;
+                        setTimeout(() => {
+                            if (entry.target.classList.contains('testimonial-animation')) {
+                                entry.target.style.animation = 'slideInUp 0.6s ease forwards';
+                            } else if (entry.target.classList.contains('section-title-animate')) {
+                                entry.target.style.animation = 'titleSlideIn 0.8s ease forwards';
+                            } else if (entry.target.classList.contains('skill-item')) {
+                                entry.target.style.animation = 'fadeInLeft 0.5s ease forwards';
+                            }
+                        }, delay * 1000);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                if (element.classList.contains('testimonial-animation')) {
+                    element.style.transform = 'translateY(30px)';
+                } else if (element.classList.contains('section-title-animate')) {
+                    element.style.transform = 'translateX(-50px)';
+                } else if (element.classList.contains('skill-item')) {
+                    element.style.transform = 'translateX(-30px)';
+                }
+                observer.observe(element);
+            });
+
+            // Анімація для навігаційних елементів
+            document.querySelectorAll('.nav-item-animate').forEach((item, index) => {
+                item.style.animation = `navItemFadeIn 0.5s ease ${index * 0.1}s forwards`;
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(-20px)';
+            });
+
+            // Обробка форми
+            document.querySelectorAll('.modal form').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var modal = bootstrap.Modal.getInstance(document.getElementById('signinModal'));
+                    if (modal) modal.hide();
+                    alert('Форма надіслана (демо).');
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
